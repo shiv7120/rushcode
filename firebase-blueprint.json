@@ -1,0 +1,417 @@
+
+{
+  "entities": {
+    "UserProfile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserProfile",
+      "type": "object",
+      "description": "Represents a user's profile information within the application, used for personalization, alerts, and tracking contributions like crowdsourced data.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the UserProfile entity."
+        },
+        "email": {
+          "type": "string",
+          "description": "The user's email address for communication and alerts.",
+          "format": "email"
+        },
+        "name": {
+          "type": "string",
+          "description": "The user's display name."
+        },
+        "locationLatitude": {
+          "type": "number",
+          "description": "The user's preferred or last known geographical latitude for location-based searches and alerts."
+        },
+        "locationLongitude": {
+          "type": "number",
+          "description": "The user's preferred or last known geographical longitude for location-based searches and alerts."
+        },
+        "alertRadiusKm": {
+          "type": "number",
+          "description": "The default or customized radius in kilometers for which the user wants to receive price alerts."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when the user profile was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp when the user profile was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "email",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Medicine": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Medicine",
+      "type": "object",
+      "description": "Represents a specific medication, including its common name, dosage, and form.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Medicine entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The common name of the medicine (e.g., 'Paracetamol', 'Amoxicillin')."
+        },
+        "dosage": {
+          "type": "string",
+          "description": "The dosage of the medicine (e.g., '500mg', '10mg/ml', '250mg/5ml')."
+        },
+        "form": {
+          "type": "string",
+          "description": "The pharmaceutical form of the medicine (e.g., 'Tablet', 'Syrup', 'Capsule', 'Injection')."
+        },
+        "isCritical": {
+          "type": "boolean",
+          "description": "Indicates if the medicine is considered critical, potentially for emergency search features."
+        },
+        "description": {
+          "type": "string",
+          "description": "A detailed description or additional information about the medicine."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "dosage",
+        "form"
+      ]
+    },
+    "Pharmacy": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Pharmacy",
+      "type": "object",
+      "description": "Represents a physical pharmacy location, including its address, contact information, and verification status.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Pharmacy entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The official name of the pharmacy (e.g., 'Apollo Pharmacy', 'Chemist Warehouse')."
+        },
+        "address": {
+          "type": "string",
+          "description": "The full street address of the pharmacy."
+        },
+        "city": {
+          "type": "string",
+          "description": "The city where the pharmacy is located."
+        },
+        "state": {
+          "type": "string",
+          "description": "The state or region where the pharmacy is located."
+        },
+        "country": {
+          "type": "string",
+          "description": "The country where the pharmacy is located."
+        },
+        "postalCode": {
+          "type": "string",
+          "description": "The postal code or zip code of the pharmacy's location."
+        },
+        "locationLatitude": {
+          "type": "number",
+          "description": "The geographical latitude of the pharmacy."
+        },
+        "locationLongitude": {
+          "type": "number",
+          "description": "The geographical longitude of the pharmacy."
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "The contact phone number for the pharmacy."
+        },
+        "email": {
+          "type": "string",
+          "description": "The contact email address for the pharmacy.",
+          "format": "email"
+        },
+        "website": {
+          "type": "string",
+          "description": "The official website URL of the pharmacy.",
+          "format": "uri"
+        },
+        "isVerified": {
+          "type": "boolean",
+          "description": "A boolean indicating if the pharmacy's data (e.g., prices, details) has been officially verified or sourced from a trusted partner."
+        },
+        "lastVerifiedAt": {
+          "type": "string",
+          "description": "Timestamp when the pharmacy's verification status was last confirmed or updated.",
+          "format": "date-time"
+        },
+        "hoursOfOperation": {
+          "type": "string",
+          "description": "A string describing the pharmacy's operating hours (e.g., 'Mon-Fri 9 AM - 9 PM, Sat 10 AM - 6 PM')."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "address",
+        "city",
+        "state",
+        "country",
+        "locationLatitude",
+        "locationLongitude"
+      ]
+    },
+    "MedicinePrice": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "MedicinePrice",
+      "type": "object",
+      "description": "Represents a specific price for a given medicine at a particular pharmacy, along with its source and verification status.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the MedicinePrice entity."
+        },
+        "medicineId": {
+          "type": "string",
+          "description": "Reference to Medicine. (Relationship: Medicine 1:N MedicinePrice)"
+        },
+        "pharmacyId": {
+          "type": "string",
+          "description": "Reference to Pharmacy. (Relationship: Pharmacy 1:N MedicinePrice)"
+        },
+        "price": {
+          "type": "number",
+          "description": "The monetary cost of the medicine at the specified pharmacy."
+        },
+        "currency": {
+          "type": "string",
+          "description": "The currency code for the price (e.g., 'INR', 'USD')."
+        },
+        "source": {
+          "type": "string",
+          "description": "The origin of the price data (e.g., 'API', 'WebScrape', 'Crowdsourced', 'Partnership')."
+        },
+        "sourceDetails": {
+          "type": "string",
+          "description": "Additional details about the source, such as API name, URL, or a reference to a Receipt ID."
+        },
+        "isVerified": {
+          "type": "boolean",
+          "description": "Indicates if this specific price entry has been verified, for example, by a user-uploaded receipt or official feed."
+        },
+        "collectionDate": {
+          "type": "string",
+          "description": "The date when this price was observed or collected from the source.",
+          "format": "date"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when this price record was first created in the system.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "medicineId",
+        "pharmacyId",
+        "price",
+        "currency",
+        "source",
+        "collectionDate",
+        "createdAt"
+      ]
+    },
+    "Receipt": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Receipt",
+      "type": "object",
+      "description": "Represents a user-uploaded pharmacy bill or receipt, contributing to the crowdsourced price database.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Receipt entity."
+        },
+        "uploaderUserId": {
+          "type": "string",
+          "description": "Reference to UserProfile. (Relationship: UserProfile 1:N Receipt)"
+        },
+        "pharmacyId": {
+          "type": "string",
+          "description": "Reference to Pharmacy. (Relationship: Pharmacy 1:N Receipt)"
+        },
+        "uploadDate": {
+          "type": "string",
+          "description": "Timestamp when the receipt image was uploaded by the user.",
+          "format": "date-time"
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL to the stored image file of the receipt.",
+          "format": "uri"
+        },
+        "status": {
+          "type": "string",
+          "description": "The processing status of the receipt (e.g., 'Pending', 'Approved', 'Rejected', 'Processed')."
+        },
+        "processedPriceIds": {
+          "type": "array",
+          "description": "References to MedicinePrice entities that were created or verified based on the information extracted from this receipt. (Relationship: Receipt 1:N MedicinePrice)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "totalAmount": {
+          "type": "number",
+          "description": "The total amount displayed on the receipt, for reconciliation purposes."
+        },
+        "currency": {
+          "type": "string",
+          "description": "The currency of the total amount on the receipt (e.g., 'INR', 'USD')."
+        }
+      },
+      "required": [
+        "id",
+        "uploaderUserId",
+        "pharmacyId",
+        "uploadDate",
+        "imageUrl",
+        "status"
+      ]
+    },
+    "PriceAlert": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "PriceAlert",
+      "type": "object",
+      "description": "Represents a user-configured alert for a specific medicine, notifying them of price changes or cheaper options.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the PriceAlert entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to UserProfile. (Relationship: UserProfile 1:N PriceAlert)"
+        },
+        "medicineId": {
+          "type": "string",
+          "description": "Reference to Medicine. (Relationship: Medicine 1:N PriceAlert)"
+        },
+        "targetPrice": {
+          "type": "number",
+          "description": "An optional target price threshold; the user will be alerted if the medicine's price drops below this value."
+        },
+        "comparisonRadiusKm": {
+          "type": "number",
+          "description": "The geographical radius in kilometers around the user's location within which to search for cheaper options."
+        },
+        "isActive": {
+          "type": "boolean",
+          "description": "A boolean indicating if the price alert is currently active."
+        },
+        "lastNotifiedAt": {
+          "type": "string",
+          "description": "Timestamp when the last notification for this alert was sent to the user.",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when the price alert was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp when the price alert was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "medicineId",
+        "comparisonRadiusKm",
+        "isActive",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous",
+      "google"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "UserProfile",
+          "schema": {
+            "$ref": "#/backend/entities/UserProfile"
+          },
+          "description": "Stores individual user profiles."
+        }
+      },
+      {
+        "path": "/medicines/{medicineId}",
+        "definition": {
+          "entityName": "Medicine",
+          "schema": {
+            "$ref": "#/backend/entities/Medicine"
+          },
+          "description": "Stores global medicine data."
+        }
+      },
+      {
+        "path": "/pharmacies/{pharmacyId}",
+        "definition": {
+          "entityName": "Pharmacy",
+          "schema": {
+            "$ref": "#/backend/entities/Pharmacy"
+          },
+          "description": "Stores global pharmacy location data."
+        }
+      },
+      {
+        "path": "/medicine_prices/{priceId}",
+        "definition": {
+          "entityName": "MedicinePrice",
+          "schema": {
+            "$ref": "#/backend/entities/MedicinePrice"
+          },
+          "description": "Stores specific price entries for medicines at pharmacies."
+        }
+      },
+      {
+        "path": "/users/{userId}/receipts/{receiptId}",
+        "definition": {
+          "entityName": "Receipt",
+          "schema": {
+            "$ref": "#/backend/entities/Receipt"
+          },
+          "description": "Stores user-uploaded receipts."
+        }
+      },
+      {
+        "path": "/users/{userId}/price_alerts/{priceAlertId}",
+        "definition": {
+          "entityName": "PriceAlert",
+          "schema": {
+            "$ref": "#/backend/entities/PriceAlert"
+          },
+          "description": "Stores user-specific price alerts."
+        }
+      }
+    ]
+  }
+}

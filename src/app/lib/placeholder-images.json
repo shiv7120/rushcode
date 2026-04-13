@@ -1,0 +1,17 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "hero-bg",
+      "description": "Clean modern pharmacy interior with blue and white tones",
+      "imageUrl": "https://picsum.photos/seed/med-hero/1200/800",
+      "imageHint": "modern pharmacy"
+    },
+    {
+      "id": "pharmacy-1",
+      "description": "Local Lucknow pharmacy storefront near Faizabad Road",
+      "imageUrl": "https://picsum.photos/seed/lko-store/400/300",
+      "imageHint": "medical store"
+    }
+  ]
+}
